@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Remove MP4 container metadata and embedded H.264 user-data tags without re-encoding." />
+    <title>CleanFrame — Private video metadata cleaner</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+    <header class="nav shell">
+      <a class="brand" href="/" aria-label="CleanFrame home"><span class="brand-mark">C</span>CleanFrame</a>
+          <div class="local-pill" id="mode-pill"><span></span>In-browser session</div>
+    </header>
+
+    <main class="shell">
+      <section class="hero">
+        <p class="eyebrow">Private by design · Lossless by default</p>
+        <h1>Leave the video.<br /><em>Lose the trail.</em></h1>
+        <p class="intro">Remove MP4 metadata, C2PA UUID boxes, and embedded H.264 user-data tags in your browser. The file never leaves this device, and nothing is re-encoded.</p>
+      </section>
+
+      <section class="workspace" aria-labelledby="workspace-title">
+        <div class="workspace-copy">
+          <div class="step">01</div>
+          <div>
+            <h2 id="workspace-title">Drop in an MP4</h2>
+            <p>Cleaning runs entirely in your browser. Optional local FFmpeg remux is used only when the desktop server is available.</p>
+          </div>
+        </div>
+
+        <input id="file-input" type="file" accept="video/mp4,.mp4,.m4v" hidden />
+        <button class="dropzone" id="dropzone" type="button">
+          <span class="upload-icon" aria-hidden="true"><span>↑</span></span>
+          <span class="drop-title">Choose a video <b>or drop it here</b></span>
+          <span class="drop-meta">MP4 or M4V · up to 512 MB</span>
+        </button>
+
+        <div class="file-card" id="file-card" hidden>
+          <div class="video-thumb"><video id="preview" muted playsinline></video><span>MP4</span></div>
+          <div class="file-details">
+            <strong id="file-name"></strong>
+            <span id="file-size"></span>
+            <div class="scan-row" id="scan-row"><i></i><span>Reading video structure…</span></div>
+          </div>
+          <button class="remove-file" id="remove-file" type="button" aria-label="Remove selected file">×</button>
+        </div>
+
+        <div class="findings" id="findings" hidden>
+          <div><span>Embedded tags</span><strong id="tag-count">—</strong></div>
+          <div><span>Metadata boxes</span><strong id="box-count">—</strong></div>
+          <div><span>Video codec</span><strong id="codec">—</strong></div>
+        </div>
+
+        <div class="pipeline" id="pipeline-status"><span></span>Checking FFmpeg cleaning stage…</div>
+
+        <button class="clean-button" id="clean-button" type="button" disabled>
+          <span id="button-label">Select a video to begin</span><i aria-hidden="true">→</i>
+        </button>
+        <p class="error" id="error" role="alert" hidden></p>
+      </section>
+
+      <section class="trust-grid" aria-label="How CleanFrame works">
+        <article><span>01</span><h3>Stays on your machine</h3><p>Your video never leaves this local session.</p></article>
+        <article><span>02</span><h3>Fresh MP4 container</h3><p>FFmpeg remuxes the cleaned streams without re-encoding.</p></article>
+        <article><span>03</span><h3>Verified clean</h3><p>The result is scanned again before it’s returned.</p></article>
+      </section>
+    </main>
+
+    <div class="result-modal" id="result-modal" hidden>
+      <div class="result-card" role="dialog" aria-modal="true" aria-labelledby="result-title">
+        <button class="modal-close" id="modal-close" type="button" aria-label="Close">×</button>
+        <div class="success-mark">✓</div>
+        <p class="eyebrow">Cleaning complete</p>
+        <h2 id="result-title">Your video is ready.</h2>
+        <p id="result-copy">The cleaned copy passed the final metadata scan.</p>
+        <div class="result-stats">
+          <div><strong id="removed-tags">0</strong><span>embedded tags removed</span></div>
+          <div><strong id="removed-boxes">0</strong><span>metadata boxes removed</span></div>
+          <div><strong>0</strong><span>frames re-encoded</span></div>
+        </div>
+        <a class="download-button" id="download-button" href="#" download>Download cleaned video <span>↓</span></a>
+        <button class="again-button" id="again-button" type="button">Clean another video</button>
+      </div>
+    </div>
+
+    <footer class="shell"><span>CleanFrame</span><span>Nothing uploaded. Nothing stored.</span></footer>
+    <script src="/cleaner.js"></script>
+    <script src="/app.js"></script>
+  </body>
+</html>

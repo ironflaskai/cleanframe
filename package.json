@@ -1,0 +1,10 @@
+{
+  "name": "cleanframe",
+  "private": true,
+  "version": "1.0.0",
+  "description": "CleanFrame — private MP4 metadata / SEI / C2PA cleaner",
+  "scripts": {
+    "start": "python server.py",
+    "dev": "python server.py"
+  }
+}
