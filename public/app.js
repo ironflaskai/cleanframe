@@ -9,8 +9,15 @@ let previewUrl = null;
 let downloadUrl = null;
 let localApi = false;
 
-fetch('/api/status')
-  .then((response) => response.json())
+const statusController = new AbortController();
+const statusTimer = setTimeout(() => statusController.abort(), 1500);
+fetch('/api/status', { signal: statusController.signal })
+  .then((response) => {
+    if (!response.ok || !(response.headers.get('content-type') || '').includes('application/json')) {
+      throw new Error('no local api');
+    }
+    return response.json();
+  })
   .then((status) => {
     localApi = Boolean(status?.ffmpeg || status);
     const pipeline = $('pipeline-status');
@@ -27,7 +34,8 @@ fetch('/api/status')
     const pipeline = $('pipeline-status');
     pipeline.classList.add('ready');
     pipeline.lastChild.textContent = ' Browser cleaner ready · files stay on this device';
-  });
+  })
+  .finally(() => clearTimeout(statusTimer));
 
 const readableSize = (bytes) => bytes > 1024 ** 2
   ? `${(bytes / 1024 ** 2).toFixed(1)} MB`

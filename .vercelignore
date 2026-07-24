@@ -1,0 +1,8 @@
+node_modules
+.tools
+.vercel
+.env*
+vendor
+*.mp4
+*.zip
+__pycache__
